@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap Chat</title>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="./js/chatportal.js"></script>
+
+<link rel="stylesheet" href="./css/chatportal.css">
+
+</head>
+
+<body onload="loadPage()">
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2 class="chatusername">💬 SkillSwap Chat</h2>
+        <span class="status">Online</span>
+    </div>
+
+    <div class="MessageGallery" id="messageGallery">
+
+       
+
+    </div>
+
+    <form class="message-form">
+
+        <input
+                type="text"
+                id="newmessage"
+                placeholder="Type your message..."
+                autocomplete="off">
+
+        <button
+                type="submit"
+                class="messagebutton"
+                onclick="sendMessage(event)">
+            Send
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
