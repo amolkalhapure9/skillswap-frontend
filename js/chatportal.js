@@ -38,7 +38,11 @@ function loadPage(event){
     })
 
     
-     const socket = new WebSocket("ws://localhost:8080/ws");
+
+const socket =
+    new WebSocket(
+        "ws://localhost:8080/ws?token=" + localStorage.getItem("Token")
+    );
 
     stompClient = Stomp.over(socket);
    
@@ -50,7 +54,7 @@ function loadPage(event){
          function(frame) {
         console.log("Connected: " + frame);
          stompClient.subscribe(
-                "/queue/messages",
+                "/user/queue/messages",
                 function(response) {
                      console.log("Executed");
                     const msg = JSON.parse(response.body);
@@ -119,6 +123,8 @@ function sendMessage(event) {
         {},
         JSON.stringify(message)
     );
+
+    document.getElementById("newmessage").value="";
 }
 
 function appendNewMessage(event, msg){
